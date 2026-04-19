@@ -1,0 +1,175 @@
+import React, { useState, useEffect } from 'react';
+import { Shield, BookOpen, Award, Users, Monitor, Globe, Send, MessageSquare, TrendingUp, Sparkles, Rocket, X, CheckCircle2, ArrowRight } from 'lucide-react';
+
+const OmniLearnGlobal = () => {
+  const [ageGroup, setAgeGroup] = useState('adult');
+  const [userPoints, setUserPoints] = useState(1250);
+  const [activeModule, setActiveModule] = useState(null);
+  const [quizStep, setQuizStep] = useState(0);
+  const [isCorrect, setIsCorrect] = useState(null);
+  const [comment, setComment] = useState("");
+
+  const content = {
+    kids: {
+      title: "Petualangan Super Digital! 🚀",
+      color: "bg-cyan-500",
+      accent: "text-cyan-600",
+      gradient: "from-cyan-400 to-blue-500",
+      bgLight: "bg-cyan-50",
+      quiz: [
+        { q: "Manakah password yang paling kuat seperti tameng baja?", a: ["12345", "SayangMama", "Bintang#2026!"], correct: 2 },
+        { q: "Ada orang asing minta alamat rumahmu di game, apa yang kamu lakukan?", a: ["Kasih tahu saja", "Tanya Ayah/Ibu dulu", "Langsung kasih foto"], correct: 1 }
+      ],
+      quests: [{ id: 1, title: "Ksatria Password", desc: "Buat tameng terkuat untuk akunmu!", points: 100, progress: 40 }]
+    },
+    adult: {
+      title: "Elevasi Karier Global ⚡",
+      color: "bg-blue-600",
+      accent: "text-blue-700",
+      gradient: "from-blue-600 to-indigo-700",
+      bgLight: "bg-slate-50",
+      quiz: [
+        { q: "Apa risiko utama menggunakan WiFi publik untuk transaksi perbankan?", a: ["Man-in-the-Middle Attack", "Internet jadi lambat", "Baterai HP cepat habis"], correct: 0 },
+        { q: "Prinsip utama dalam etika AI adalah...", a: ["Kecepatan", "Transparansi & Akuntabilitas", "Keuntungan Maksimal"], correct: 1 }
+      ],
+      quests: [{ id: 2, title: "AI Revolution", desc: "Kuasai masa depan dengan kecerdasan buatan.", points: 200, progress: 65 }]
+    },
+    elderly: {
+      title: "Digital Itu Mudah & Asyik! ✨",
+      color: "bg-indigo-600",
+      accent: "text-indigo-700",
+      gradient: "from-indigo-500 to-purple-600",
+      bgLight: "bg-indigo-50",
+      quiz: [
+        { q: "Ada pesan WA bilang Anda menang 100 juta dan minta klik link. Itu adalah...", a: ["Rejeki nomplok", "Penipuan/Phishing", "Pesan dari pemerintah"], correct: 1 },
+        { q: "Cara terbaik melihat wajah cucu saat telepon adalah...", a: ["Kirim SMS", "Pencet tombol Video Call", "Telepon biasa saja"], correct: 1 }
+      ],
+      quests: [{ id: 3, title: "Koneksi Cinta", desc: "Lancar video call dengan cucu tersayang.", points: 150, progress: 85 }]
+    }
+  };
+
+  const active = content[ageGroup];
+
+  const handleAnswer = (index) => {
+    if (index === active.quiz[quizStep].correct) {
+      setIsCorrect(true);
+      setUserPoints(prev => prev + 50);
+      setTimeout(() => {
+        if (quizStep < active.quiz.length - 1) {
+          setQuizStep(prev => prev + 1);
+          setIsCorrect(null);
+        } else {
+          setActiveModule(null);
+          setQuizStep(0);
+          setIsCorrect(null);
+          alert("Selamat! Modul Selesai. Poin Anda bertambah!");
+        }
+      }, 1500);
+    } else {
+      setIsCorrect(false);
+      setTimeout(() => setIsCorrect(null), 1000);
+    }
+  };
+
+  return (
+    <div className={`min-h-screen ${active.bgLight} transition-all duration-700 font-sans`}>
+      {/* Navigation (Sama seperti sebelumnya) */}
+      <nav className="bg-white/80 backdrop-blur-md shadow-xl p-4 sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 className="text-xl font-black text-blue-900 flex items-center gap-2"><Globe className="text-blue-500"/> OMNILEARN</h1>
+            <div className="flex items-center gap-4">
+                <div className="bg-yellow-400 px-4 py-1 rounded-full font-black text-blue-900 border-2 border-blue-900 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                    {userPoints} PTS
+                </div>
+                <div className="flex bg-gray-100 rounded-lg p-1">
+                    {['kids', 'adult', 'elderly'].map(g => (
+                        <button key={g} onClick={() => setAgeGroup(g)} className={`px-3 py-1 text-xs font-bold rounded-md ${ageGroup === g ? 'bg-blue-600 text-white' : 'text-gray-400'}`}>{g.toUpperCase()}</button>
+                    ))}
+                </div>
+            </div>
+        </div>
+      </nav>
+
+      {/* Main UI */}
+      <main className="max-w-4xl mx-auto px-4 py-12">
+        <div className="text-center mb-12">
+            <h2 className="text-5xl font-black text-blue-900 mb-4">{active.title}</h2>
+            <p className="text-gray-600 font-medium">Pilih misi dan kumpulkan poin global!</p>
+        </div>
+
+        {active.quests.map((quest) => (
+          <div key={quest.id} className="bg-white p-8 rounded-[2rem] shadow-xl border-b-8 border-blue-900 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div className="flex-1">
+              <h4 className="text-2xl font-black text-gray-800 mb-2">{quest.title}</h4>
+              <p className="text-gray-500">{quest.desc}</p>
+            </div>
+            <button 
+              onClick={() => setActiveModule(quest)}
+              className={`${active.color} px-10 py-4 rounded-2xl font-black text-white hover:scale-105 transition-transform shadow-lg`}
+            >
+              MAINKAN MODUL
+            </button>
+          </div>
+        ))}
+      </main>
+
+      {/* INTERACTIVE MODULE PLAYER (MODAL) */}
+      {activeModule && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-blue-900/90 backdrop-blur-sm">
+          <div className="bg-white w-full max-w-2xl rounded-[3rem] overflow-hidden shadow-2xl animate-in zoom-in duration-300">
+            {/* Modal Header */}
+            <div className={`${active.color} p-6 text-white flex justify-between items-center`}>
+              <div className="flex items-center gap-2">
+                <Sparkles />
+                <span className="font-black uppercase tracking-widest">Modul Interaktif</span>
+              </div>
+              <button onClick={() => {setActiveModule(null); setQuizStep(0);}} className="bg-white/20 p-2 rounded-full hover:bg-white/40">
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Quiz Body */}
+            <div className="p-10 text-center">
+              <div className="mb-8">
+                <span className="text-sm font-black text-gray-400 uppercase tracking-widest">Pertanyaan {quizStep + 1} dari {active.quiz.length}</span>
+                <h3 className="text-2xl font-black text-blue-900 mt-2">{active.quiz[quizStep].q}</h3>
+              </div>
+
+              <div className="space-y-4">
+                {active.quiz[quizStep].a.map((option, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleAnswer(idx)}
+                    className={`w-full p-5 rounded-2xl font-bold text-lg transition-all border-2 flex items-center justify-between group
+                      ${isCorrect === null ? 'border-gray-100 bg-gray-50 hover:border-blue-400 hover:bg-blue-50' : ''}
+                      ${isCorrect === true && idx === active.quiz[quizStep].correct ? 'border-green-500 bg-green-50 text-green-700 scale-105' : ''}
+                      ${isCorrect === false && idx !== active.quiz[quizStep].correct ? 'opacity-50' : ''}
+                    `}
+                    disabled={isCorrect !== null}
+                  >
+                    {option}
+                    {isCorrect === true && idx === active.quiz[quizStep].correct && <CheckCircle2 className="text-green-500" />}
+                    <ArrowRight className={`opacity-0 group-hover:opacity-100 transition-opacity ${active.accent}`} />
+                  </button>
+                ))}
+              </div>
+
+              {isCorrect === true && (
+                <div className="mt-6 animate-bounce text-green-600 font-black">
+                  LUAR BIASA! +50 POIN 🌟
+                </div>
+              )}
+              {isCorrect === false && (
+                <div className="mt-6 text-red-500 font-black">
+                  COBA LAGI, SEMANGAT! 💪
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default OmniLearnGlobal;
